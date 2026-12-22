@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090909" />
+    <meta
+      name="description"
+      content="GRIT TRIBE GYM — Treino, força, disciplina e evolução."
+    />
+    <title>GRIT TRIBE GYM | Train Hard. Stay Humble.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <a href="#inicio" class="logo">GRIT <span>TRIBE</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navigation">
+        <a href="#inicio">Início</a>
+        <a href="#treinos">Treinos</a>
+        <a href="#wod">WOD do dia</a>
+        <a href="#exercicios">Exercícios</a>
+        <a href="#nutricao">Nutrição</a>
+        <a href="#progresso">Progresso</a>
+        <a href="#loja">Loja</a>
+        <a href="#testemunhos">Testemunhos</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="inicio">
+        <div class="hero-content">
+          <p class="hero-subtitle">DISCIPLINA. FORÇA. SUPERAÇÃO.</p>
+          <h1>BUILT BY <span>GRIT.</span></h1>
+          <p>
+            Não se trata de ser melhor do que os outros. Trata-se de seres
+            melhor do que eras ontem.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#treinos" class="btn btn-primary">COMEÇAR A TREINAR</a>
+            <a href="#wod" class="btn btn-secondary">VER WOD DO DIA</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TREINOS -->
+      <section class="section training-section" id="treinos">
+        <div class="section-heading">
+          <span class="section-tag">ENCONTRA O TEU CAMINHO</span>
+          <h2>TIPOS DE <span>TREINO</span></h2>
+          <p>Trabalha diferentes capacidades e constrói a tua evolução.</p>
+        </div>
+
+        <div class="training-grid">
+          <article class="training-card strength-card">
+            <div class="training-content">
+              <span>01</span>
+              <h3>STRENGTH</h3>
+              <p>
+                Desenvolve força, técnica e controlo através de exercícios de
+                resistência.
+              </p>
+              <a href="#exercicios">EXPLORAR →</a>
+            </div>
+          </article>
+
+          <article class="training-card wod-type-card">
+            <div class="training-content">
+              <span>02</span>
+              <h3>CROSSFIT</h3>
+              <p>
+                Combina diferentes movimentos e desafios para trabalhar o corpo
+                todo.
+              </p>
+              <a href="#wod">VER WOD →</a>
+            </div>
+          </article>
+
+          <article class="training-card endurance-card">
+            <div class="training-content">
+              <span>03</span>
+              <h3>ENDURANCE</h3>
+              <p>Trabalha a resistência cardiovascular ao teu próprio ritmo.</p>
+              <a href="#exercicios">EXPLORAR →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- WOD DO DIA -->
+      <section class="section wod-section" id="wod">
+        <div class="section-heading">
+          <span class="section-tag">O DESAFIO DE HOJE</span>
+          <h2>WOD DO <span>DIA</span></h2>
+          <p>Um treino diferente para continuares a evoluir.</p>
+        </div>
+
+        <div class="wod-card">
+          <div class="wod-header">
+            <div>
+              <span class="wod-date" id="wodDay">TREINO DO DIA</span>
+              <h3 id="wodTitle">A CARREGAR...</h3>
+            </div>
+            <span class="wod-format" id="wodFormat">WOD</span>
+          </div>
+
+          <div class="wod-body">
+            <p id="wodDescription"></p>
+
+            <div class="wod-stats">
+              <div>
+                <span>DURAÇÃO</span>
+                <strong id="wodDuration">--</strong>
+              </div>
+
+              <div>
+                <span>NÍVEL</span>
+                <strong id="wodLevel">--</strong>
+              </div>
+            </div>
+
+            <div class="wod-workout-heading">
+              <h4>EXERCÍCIOS</h4>
+            </div>
+
+            <div class="wod-exercises" id="wodExercises"></div>
+
+            <div class="wod-instructions">
+              <h4>INSTRUÇÕES</h4>
+              <p id="wodInstructions"></p>
+            </div>
+          </div>
+
+          <div class="wod-footer">
+            <button class="btn btn-primary" id="wodButton">
+              <button id="completeWodButton" class="complete-wod-button">
+                MARCAR COMO CONCLUÍDO
+              </button>
+              <p id="wodCompletionFeedback"></p>
+            </button>
+          </div>
+
+          <div class="wod-extra" id="wodExtra" hidden>
+            <p id="wodExtraText"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTÓRICO WOD -->
+      <section class="section wod-history-section" id="wodHistory">
+        <div class="section-heading">
+          <span class="section-tag">CONSISTÊNCIA É TUDO</span>
+          <h2>HISTÓRICO DE <span>WODS</span></h2>
+          <p>Consulta os desafios dos últimos sete dias.</p>
+        </div>
+
+        <div class="wod-history">
+          <div class="history-list" id="wodHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- EXERCÍCIOS -->
+      <section class="section exercise-section" id="exercicios">
+        <div class="section-heading">
+          <span class="section-tag">APRENDE E EVOLUI</span>
+          <h2>BIBLIOTECA DE <span>EXERCÍCIOS</span></h2>
+          <p>Descobre exercícios e aprende a executá-los corretamente.</p>
+        </div>
+
+        <div class="exercise-search">
+          <input
+            type="search"
+            id="exerciseSearch"
+            placeholder="Pesquisar exercício..."
+            aria-label="Pesquisar exercício"
+          />
+        </div>
+
+        <div class="exercise-grid">
+          <article class="exercise-card" data-category="peito">
+            <img
+              src="images/pushup.jpg"
+              alt="Flexões de braços"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>PEITO</span>
+              <h3>PUSH-UPS</h3>
+              <p>
+                Flexões de braços para trabalhar o peito, os ombros e os
+                tríceps.
+              </p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=how+to+do+push+ups+correctly"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="costas">
+            <img
+              src="images/pullup.jpg"
+              alt="Elevações na barra"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>COSTAS</span>
+              <h3>PULL-UPS</h3>
+              <p>
+                Elevações na barra para trabalhar os músculos das costas e dos
+                braços.
+              </p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=how+to+do+pull+ups+correctly"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="ombros">
+            <img
+              src="images/pushup.jpg"
+              alt="Exercício de ombros"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>OMBROS</span>
+              <h3>SHOULDER PRESS</h3>
+              <p>Movimento de empurrar para trabalhar os ombros.</p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=shoulder+press+proper+form"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="biceps">
+            <img
+              src="images/deadlift.jpg"
+              alt="Exercício de braços"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>BÍCEPS</span>
+              <h3>BICEP CURL</h3>
+              <p>Movimento de flexão do cotovelo para trabalhar os bíceps.</p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=bicep+curl+proper+form"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="triceps">
+            <img
+              src="images/pushup.jpg"
+              alt="Exercício de tríceps"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>TRÍCEPS</span>
+              <h3>TRICEP EXTENSION</h3>
+              <p>
+                Exercício de extensão do cotovelo para trabalhar os tríceps.
+              </p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=tricep+extension+proper+form"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="antebracos">
+            <img
+              src="images/deadlift.jpg"
+              alt="Exercício de antebraços"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>ANTEBRAÇOS</span>
+              <h3>WRIST CURL</h3>
+              <p>
+                Movimento controlado para trabalhar os músculos dos antebraços.
+              </p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=wrist+curl+proper+form"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="abdomen">
+            <img
+              src="images/pushup.jpg"
+              alt="Exercício abdominal"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>ABDÓMEN</span>
+              <h3>PLANK</h3>
+              <p>Exercício de estabilidade e controlo do tronco.</p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=how+to+do+a+plank+correctly"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="pernas">
+            <img src="images/backsquat.jpg" alt="Agachamento" loading="lazy" />
+            <div class="exercise-info">
+              <span>PERNAS</span>
+              <h3>SQUATS</h3>
+              <p>Agachamentos para desenvolver força e controlo nas pernas.</p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=bodyweight+squat+proper+form"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="gluteos">
+            <img
+              src="images/backsquat.jpg"
+              alt="Ponte de glúteos"
+              loading="lazy"
+            />
+            <div class="exercise-info">
+              <span>GLÚTEOS</span>
+              <h3>GLUTE BRIDGE</h3>
+              <p>Movimento de elevação da bacia com controlo.</p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=glute+bridge+proper+form"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+
+          <article class="exercise-card" data-category="cardio">
+            <img src="images/running.jpg" alt="Corrida" loading="lazy" />
+            <div class="exercise-info">
+              <span>CARDIO</span>
+              <h3>RUNNING</h3>
+              <p>Corrida adaptada ao teu ritmo e nível de experiência.</p>
+              <a
+                class="exercise-video"
+                href="https://www.youtube.com/results?search_query=beginner+running+technique"
+                target="_blank"
+                rel="noopener noreferrer"
+                >VER TUTORIAL →</a
+              >
+            </div>
+          </article>
+        </div>
+
+        <p class="no-exercises" id="noExercises" hidden>
+          Não foram encontrados exercícios.
+        </p>
+      </section>
+
+      <!-- NUTRIÇÃO -->
+      <section class="section nutrition-section" id="nutricao">
+        <div class="section-heading">
+          <span class="section-tag">ENERGIA PARA EVOLUIR</span>
+          <h2>NUTRIÇÃO E <span>RECEITAS</span></h2>
+          <p>Ideias simples para refeições variadas e equilibradas.</p>
+        </div>
+
+        <div class="meal-ideas reveal">
+          <div class="meal-grid">
+            <article class="meal-card">
+              <img
+                src="images/pequeno-almoco.jpg"
+                alt="Pequeno-almoço"
+                loading="lazy"
+              />
+              <div class="meal-info">
+                <span>COMEÇAR O DIA</span>
+                <h3>PEQUENO-ALMOÇO</h3>
+                <p>
+                  Iogurte com fruta e aveia: uma opção simples para começar o
+                  dia.
+                </p>
+                <button class="meal-button" data-recipe="breakfast">
+                  SABER MAIS ↗
+                </button>
+              </div>
+            </article>
+
+            <article class="meal-card">
+              <img src="images/almoco.jpg" alt="Almoço" loading="lazy" />
+              <div class="meal-info">
+                <span>REFEIÇÃO PRINCIPAL</span>
+                <h3>ALMOÇO</h3>
+                <p>
+                  Frango com arroz e legumes: uma refeição completa e saborosa.
+                </p>
+                <button class="meal-button" data-recipe="lunch">
+                  SABER MAIS ↗
+                </button>
+              </div>
+            </article>
+
+            <article class="meal-card">
+              <img src="images/lanche.jpg" alt="Lanche" loading="lazy" />
+              <div class="meal-info">
+                <span>PAUSA DO DIA</span>
+                <h3>LANCHE</h3>
+                <p>
+                  Sanduíche de queijo: uma ideia prática para qualquer altura.
+                </p>
+                <button class="meal-button" data-recipe="snack">
+                  SABER MAIS ↗
+                </button>
+              </div>
+            </article>
+
+            <article class="meal-card">
+              <img src="images/jantar.jpg" alt="Jantar" loading="lazy" />
+              <div class="meal-info">
+                <span>FINAL DO DIA</span>
+                <h3>JANTAR</h3>
+                <p>
+                  Peixe com batata: uma refeição variada para terminar o dia.
+                </p>
+                <button class="meal-button" data-recipe="dinner">
+                  SABER MAIS ↗
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRESSO -->
+      <section class="section progress-section" id="progresso">
+        <div class="section-heading">
+          <span class="section-tag">ACOMPANHA A TUA EVOLUÇÃO</span>
+          <h2>O TEU <span>PROGRESSO</span></h2>
+          <p>Regista os teus treinos e acompanha a tua consistência.</p>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-stats">
+            <div class="progress-stat">
+              <span>TREINOS REGISTADOS</span>
+              <strong id="totalWorkouts">0</strong>
+            </div>
+
+            <div class="progress-stat">
+              <span>TREINOS ESTA SEMANA</span>
+              <strong id="weeklyWorkouts">0</strong>
+            </div>
+
+            <div class="progress-stat">
+              <span>OBJETIVO SEMANAL</span>
+              <strong>7</strong>
+            </div>
+          </div>
+
+          <div class="weekly-progress">
+            <div class="progress-label">
+              <span>PROGRESSO SEMANAL</span>
+              <strong id="weeklyPercentage">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+
+            <p id="weeklyMessage">Regista o teu primeiro treino!</p>
+          </div>
+
+          <div class="workout-form">
+            <h3>REGISTAR TREINO</h3>
+
+            <label for="workoutType">Tipo de treino</label>
+            <select id="workoutType">
+              <option value="Peito">Peito</option>
+              <option value="Costas">Costas</option>
+              <option value="Ombros">Ombros</option>
+              <option value="Bíceps">Bíceps</option>
+              <option value="Tríceps">Tríceps</option>
+              <option value="Antebraços">Antebraços</option>
+              <option value="Abdómen">Abdómen</option>
+              <option value="Pernas">Pernas</option>
+              <option value="Glúteos">Glúteos</option>
+              <option value="Cardio">Cardio</option>
+            </select>
+
+            <button class="btn btn-primary" id="addWorkoutButton">
+              REGISTAR TREINO
+            </button>
+
+            <p id="workoutFeedback" aria-live="polite"></p>
+          </div>
+
+          <div class="workout-history">
+            <h3>OS TEUS TREINOS</h3>
+            <div id="workoutHistory"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOJA -->
+      <section class="section store-section" id="loja">
+        <div class="section-heading">
+          <span class="section-tag">VESTE A TUA DISCIPLINA</span>
+          <h2>GRIT TRIBE <span>STORE</span></h2>
+          <p>Equipamento e acessórios para acompanhar o teu percurso.</p>
+        </div>
+
+        <div class="store-grid">
+          <article class="store-card">
+            <img
+              src="images/tshirt.jpg"
+              alt="T-shirt GRIT TRIBE"
+              loading="lazy"
+            />
+            <div class="store-info">
+              <h3>GRIT TRIBE T-SHIRT</h3>
+              <p class="product-price">24,99 €</p>
+              <button class="product-button" data-product="tshirt">
+                VER PRODUTO
+              </button>
+            </div>
+          </article>
+
+          <article class="store-card">
+            <img
+              src="images/shorts.jpg"
+              alt="Calções GRIT TRIBE"
+              loading="lazy"
+            />
+            <div class="store-info">
+              <h3>TRAINING SHORTS</h3>
+              <p class="product-price">29,99 €</p>
+              <button class="product-button" data-product="shorts">
+                VER PRODUTO
+              </button>
+            </div>
+          </article>
+
+          <article class="store-card">
+            <img
+              src="images/accessories.jpg"
+              alt="Acessórios de treino"
+              loading="lazy"
+            />
+            <div class="store-info">
+              <h3>TRAINING ACCESSORIES</h3>
+              <p class="product-price">14,99 €</p>
+              <button class="product-button" data-product="accessories">
+                VER PRODUTO
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TESTEMUNHOS -->
+      <section class="section testimonials-section" id="testemunhos">
+        <div class="section-heading">
+          <span class="section-tag">A NOSSA COMUNIDADE</span>
+          <h2>HISTÓRIAS DE <span>EVOLUÇÃO</span></h2>
+          <p>A motivação cresce quando evoluímos em conjunto.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <p>
+              “A consistência e a disciplina fizeram toda a diferença no meu
+              percurso.”
+            </p>
+            <h3>MEMBRO DA COMUNIDADE</h3>
+            <span>GRIT TRIBE</span>
+          </article>
+
+          <article class="testimonial-card">
+            <p>
+              “Aprendi que cada treino é uma oportunidade para melhorar a
+              técnica.”
+            </p>
+            <h3>MEMBRO DA COMUNIDADE</h3>
+            <span>GRIT TRIBE</span>
+          </article>
+
+          <article class="testimonial-card">
+            <p>“O mais importante é continuar, respeitando o meu ritmo.”</p>
+            <h3>MEMBRO DA COMUNIDADE</h3>
+            <span>GRIT TRIBE</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq-section" id="faq">
+        <div class="section-heading">
+          <span class="section-tag">TENS DÚVIDAS?</span>
+          <h2>PERGUNTAS <span>FREQUENTES</span></h2>
+        </div>
+
+        <div class="faq-container">
+          <details class="faq-item">
+            <summary>O que significa WOD?</summary>
+            <p>WOD significa Workout of the Day, ou seja, treino do dia.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Posso fazer os treinos se for iniciante?</summary>
+            <p>
+              Sim. Os exercícios devem ser adaptados à tua experiência e
+              capacidade. Dá prioridade à técnica e pede orientação quando
+              necessário.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como posso acompanhar o meu progresso?</summary>
+            <p>
+              Na secção de progresso podes registar os teus treinos e consultar
+              o histórico guardado no teu navegador.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Os treinos são todos iguais?</summary>
+            <p>
+              Não. Existem diferentes tipos de treino e exercícios para
+              trabalhar capacidades variadas.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="section about-section" id="sobre">
+        <div class="section-heading">
+          <span class="section-tag">QUEM SOMOS</span>
+          <h2>ABOUT <span>GRIT TRIBE</span></h2>
+        </div>
+
+        <div class="about-content">
+          <p>
+            A GRIT TRIBE nasceu de uma ideia simples: a evolução constrói-se com
+            consistência, disciplina e vontade de aprender.
+          </p>
+
+          <p>
+            Mais do que levantar pesos ou completar treinos, queremos valorizar
+            o esforço, a técnica e o espírito de comunidade.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <a href="#inicio" class="logo">GRIT <span>TRIBE</span></a>
+      <p>TRAIN HARD. STAY HUMBLE.</p>
+      <p>
+        © <span id="footerCopyright"></span> GRIT TRIBE GYM. Todos os direitos
+        reservados.
+      </p>
+    </footer>
+
+    <!-- MODAL DE PRODUTOS -->
+    <div class="product-modal" id="productModal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" id="closeModal" aria-label="Fechar">
+          ×
+        </button>
+        <span class="section-tag">GRIT TRIBE STORE</span>
+        <h2 id="modalTitle">PRODUTO</h2>
+        <p id="modalDescription"></p>
+        <strong id="modalPrice"></strong>
+      </div>
+    </div>
+
+    <!-- MODAL DE RECEITAS -->
+    <div class="recipe-modal" id="recipeModal" aria-hidden="true">
+      <div class="recipe-modal-content">
+        <button class="modal-close" id="closeRecipeModal" aria-label="Fechar">
+          ×
+        </button>
+
+        <span class="section-tag" id="recipeCategory">RECEITA</span>
+        <h2 id="recipeTitle"></h2>
+        <p id="recipeDescription"></p>
+
+        <div class="recipe-details">
+          <h3>INGREDIENTES</h3>
+          <ul id="recipeIngredients"></ul>
+        </div>
+
+        <div class="recipe-details">
+          <h3>PREPARAÇÃO</h3>
+          <ol id="recipeSteps"></ol>
+        </div>
+
+        <p class="recipe-time" id="recipeTime"></p>
+      </div>
+    </div>
+
+    <!-- VOLTAR AO TOPO -->
+    <button id="backToTop" aria-label="Voltar ao topo">↑</button>
+  </body>
+</html>

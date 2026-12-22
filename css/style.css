@@ -1,0 +1,1613 @@
+
+/* =========================================
+   GRIT TRIBE GYM — ESTILO PRINCIPAL
+========================================= */
+
+:root {
+    --black: #090909;
+    --dark: #111111;
+    --dark-card: #181818;
+    --dark-light: #202020;
+    --red: #e32636;
+    --red-dark: #b91d2b;
+    --white: #ffffff;
+    --gray: #aaaaaa;
+    --border: rgba(255, 255, 255, 0.09);
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "Roboto", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+::selection {
+    background: var(--red);
+    color: var(--white);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: rgba(9, 9, 9, 0.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: "Oswald", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.navigation a {
+    position: relative;
+    color: #dddddd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--red);
+    transition: var(--transition);
+}
+
+.navigation a:hover {
+    color: var(--red);
+}
+
+.navigation a:hover::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    width: 38px;
+    height: 35px;
+    border: 0;
+    background: transparent;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.menu-toggle span {
+    width: 27px;
+    height: 2px;
+    background: var(--white);
+    transition: var(--transition);
+}
+
+.menu-toggle.active span:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 25px;
+    border: 1px solid transparent;
+    font-family: "Oswald", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--red);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--red-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(227, 38, 54, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.4);
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    border-color: var(--red);
+    color: var(--red);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    position: relative;
+    min-height: 690px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.2)),
+        linear-gradient(0deg, var(--black), transparent 35%),
+        url("../images/hero.jpg") center/cover no-repeat,
+        #171717;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.hero-subtitle,
+.section-tag {
+    display: inline-block;
+    color: var(--red);
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    margin: 15px 0;
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(65px, 10vw, 115px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero-content > p:not(.hero-subtitle) {
+    max-width: 520px;
+    color: #cccccc;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+/* =========================================
+   SECÇÕES GERAIS
+========================================= */
+
+.section {
+    padding: 100px 7%;
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+}
+
+.section-heading h2 span {
+    color: var(--red);
+}
+
+.section-heading > p {
+    color: var(--gray);
+    font-size: 15px;
+}
+
+/* =========================================
+   TREINOS
+========================================= */
+
+.training-section {
+    background: var(--dark);
+}
+
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.training-card {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background-color: var(--dark-card);
+    background-position: center;
+    background-size: cover;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.strength-card {
+    background-image:
+        linear-gradient(0deg, #090909 5%, rgba(0, 0, 0, 0.15) 100%),
+        url("../images/deadlift.jpg");
+}
+
+.wod-type-card {
+    background-image:
+        linear-gradient(0deg, #090909 5%, rgba(0, 0, 0, 0.15) 100%),
+        url("../images/pullup.jpg");
+}
+
+.endurance-card {
+    background-image:
+        linear-gradient(0deg, #090909 5%, rgba(0, 0, 0, 0.15) 100%),
+        url("../images/rowing.jpg");
+}
+
+.training-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--red);
+}
+
+.training-content {
+    padding: 30px;
+}
+
+.training-content > span {
+    color: var(--red);
+    font-family: "Oswald", sans-serif;
+    font-size: 20px;
+}
+
+.training-content h3 {
+    margin: 8px 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 34px;
+}
+
+.training-content p {
+    margin-bottom: 20px;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.training-content a {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   WOD DO DIA
+========================================= */
+
+.wod-section {
+    background: var(--black);
+}
+
+.wod-card {
+    max-width: 850px;
+    margin: auto;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1d1d1d, #111111);
+    border: 1px solid rgba(227, 38, 54, 0.35);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.wod-header {
+    padding: 30px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(110deg, #251014, #171717);
+    border-bottom: 1px solid var(--border);
+}
+
+.wod-date {
+    color: var(--gray);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.wod-header h3 {
+    margin-top: 5px;
+    font-family: "Oswald", sans-serif;
+    font-size: 32px;
+}
+
+.wod-format {
+    padding: 9px 16px;
+    background: var(--red);
+    color: var(--white);
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wod-body {
+    padding: 30px 35px;
+}
+
+.wod-body > p {
+    color: #cccccc;
+}
+
+.wod-stats {
+    margin: 25px 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.wod-stats > div {
+    padding: 17px;
+    background: #222222;
+    border: 1px solid var(--border);
+}
+
+.wod-stats span,
+.progress-stat span {
+    display: block;
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.wod-stats strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--red);
+    font-family: "Oswald", sans-serif;
+    font-size: 23px;
+}
+
+.wod-workout-heading,
+.wod-instructions {
+    margin-top: 30px;
+}
+
+.wod-workout-heading h4,
+.wod-instructions h4 {
+    margin-bottom: 15px;
+    font-family: "Oswald", sans-serif;
+    font-size: 21px;
+}
+
+.wod-exercises {
+    display: grid;
+    gap: 10px;
+}
+
+.wod-exercise {
+    padding: 13px 17px;
+    background: #222222;
+    border-left: 3px solid var(--red);
+    color: #eeeeee;
+    font-size: 14px;
+}
+
+.wod-instructions p,
+.wod-extra p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.wod-footer {
+    padding: 0 35px 30px;
+}
+
+.wod-extra {
+    padding: 20px 35px;
+    background: rgba(227, 38, 54, 0.08);
+    border-top: 1px solid var(--border);
+}
+
+.wod-extra[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   HISTÓRICO DE WODS
+========================================= */
+
+.wod-history-section {
+    background: var(--dark);
+}
+
+.wod-history {
+    max-width: 850px;
+    margin: auto;
+}
+
+.history-list {
+    display: grid;
+    gap: 12px;
+}
+
+.history-item {
+    padding: 17px 22px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.history-item:hover {
+    border-color: var(--red);
+    transform: translateX(5px);
+}
+
+.history-date {
+    min-width: 85px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.history-info h3 {
+    font-family: "Oswald", sans-serif;
+    font-size: 19px;
+}
+
+.history-info p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* =========================================
+   EXERCÍCIOS
+========================================= */
+
+.exercise-section {
+    background: var(--black);
+}
+
+.exercise-search {
+    max-width: 500px;
+    margin: 0 auto 35px;
+}
+
+.exercise-search input {
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    outline: none;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.exercise-search input:focus {
+    border-color: var(--red);
+}
+
+.exercise-search input::placeholder {
+    color: #777777;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.exercise-card {
+    overflow: hidden;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.exercise-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+}
+
+.exercise-card img {
+    height: 220px;
+    transition: transform 0.5s ease;
+}
+
+.exercise-card:hover img {
+    transform: scale(1.05);
+}
+
+.exercise-info {
+    padding: 23px;
+}
+
+.exercise-info > span,
+.meal-info > span {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.exercise-info h3,
+.meal-info h3 {
+    margin: 7px 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 23px;
+}
+
+.exercise-info p,
+.meal-info p {
+    margin-bottom: 18px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.exercise-video {
+    display: inline-block;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.exercise-video:hover {
+    color: var(--white);
+}
+
+.no-exercises {
+    margin-top: 30px;
+    color: var(--gray);
+    text-align: center;
+}
+
+.no-exercises[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   NUTRIÇÃO
+========================================= */
+
+.nutrition-section {
+    background: var(--dark);
+}
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.meal-card {
+    overflow: hidden;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.meal-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+}
+
+.meal-card img {
+    height: 200px;
+}
+
+.meal-info {
+    padding: 20px;
+}
+
+.meal-info h3 {
+    font-size: 20px;
+}
+
+.meal-button,
+.product-button {
+    padding: 11px 16px;
+    background: var(--red);
+    border: none;
+    color: var(--white);
+    font-family: "Oswald", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.meal-button:hover,
+.product-button:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   PROGRESSO
+========================================= */
+
+.progress-section {
+    background: var(--black);
+}
+
+.progress-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.progress-stat {
+    padding: 20px 12px;
+    background: #222222;
+    text-align: center;
+}
+
+.progress-stat strong {
+    display: block;
+    margin-top: 8px;
+    color: var(--red);
+    font-family: "Oswald", sans-serif;
+    font-size: 34px;
+}
+
+.weekly-progress {
+    margin-top: 35px;
+}
+
+.progress-label {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.progress-label strong {
+    color: var(--red);
+}
+
+.progress-bar {
+    height: 12px;
+    overflow: hidden;
+    background: #333333;
+    border-radius: 20px;
+}
+
+.progress-bar-fill {
+    width: 0;
+    height: 100%;
+    background: var(--red);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+#weeklyMessage {
+    margin-top: 12px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.workout-form {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.workout-form h3,
+.workout-history h3 {
+    margin-bottom: 18px;
+    font-family: "Oswald", sans-serif;
+    font-size: 24px;
+}
+
+.workout-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.workout-form select {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    background: #222222;
+    border: 1px solid var(--border);
+    color: var(--white);
+    outline: none;
+}
+
+.workout-form select:focus {
+    border-color: var(--red);
+}
+
+#workoutFeedback {
+    margin-top: 12px;
+    color: #79d99a;
+    font-size: 13px;
+}
+
+.workout-history {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+#workoutHistory {
+    display: grid;
+    gap: 10px;
+}
+
+.workout-history-item {
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #222222;
+}
+
+.workout-history-item span {
+    flex: 1;
+    font-weight: 500;
+}
+
+.workout-history-item small {
+    color: var(--gray);
+}
+
+.delete-workout {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--red);
+    font-size: 22px;
+    line-height: 1;
+    transition: var(--transition);
+}
+
+.delete-workout:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+.empty-history {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* =========================================
+   LOJA
+========================================= */
+
+.store-section {
+    background: var(--dark);
+}
+
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.store-card {
+    overflow: hidden;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.store-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+}
+
+.store-card img {
+    height: 300px;
+    background: #222222;
+}
+
+.store-info {
+    padding: 25px;
+    text-align: center;
+}
+
+.store-info h3 {
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+}
+
+.product-price {
+    margin: 12px 0 20px;
+    color: var(--red);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TESTEMUNHOS
+========================================= */
+
+.testimonials-section {
+    background: var(--black);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.testimonial-card {
+    padding: 30px;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+}
+
+.testimonial-card > p {
+    min-height: 90px;
+    color: #dddddd;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.testimonial-card h3 {
+    margin-top: 20px;
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+}
+
+.testimonial-card span {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   FAQ
+========================================= */
+
+.faq-section {
+    background: var(--dark);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.faq-item {
+    margin-bottom: 12px;
+    padding: 20px 24px;
+    background: var(--dark-card);
+    border: 1px solid var(--border);
+}
+
+.faq-item summary {
+    position: relative;
+    padding-right: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    color: var(--red);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding-top: 15px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =========================================
+   SOBRE
+========================================= */
+
+.about-section {
+    background: var(--black);
+    text-align: center;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.about-content p {
+    margin-bottom: 18px;
+    color: #cccccc;
+    font-size: 16px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    padding: 45px 7%;
+    background: #050505;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer .logo {
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    margin-top: 8px;
+    color: var(--gray);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   MODAIS
+========================================= */
+
+.product-modal,
+.recipe-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    padding: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.product-modal.active,
+.recipe-modal.active {
+    display: flex;
+}
+
+.modal-content,
+.recipe-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    padding: 40px;
+    overflow-y: auto;
+    background: #181818;
+    border: 1px solid rgba(227, 38, 54, 0.4);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+    animation: modalAppear 0.3s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    width: 35px;
+    height: 35px;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 30px;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--red);
+    transform: rotate(90deg);
+}
+
+.modal-content h2,
+.recipe-modal-content h2 {
+    margin: 15px 0;
+    font-family: "Oswald", sans-serif;
+    font-size: 32px;
+}
+
+.modal-content > p,
+.recipe-modal-content > p {
+    color: var(--gray);
+}
+
+.modal-content > strong {
+    display: block;
+    margin-top: 20px;
+    color: var(--red);
+    font-size: 24px;
+}
+
+.recipe-details {
+    margin-top: 25px;
+}
+
+.recipe-details h3 {
+    margin-bottom: 12px;
+    font-family: "Oswald", sans-serif;
+    font-size: 19px;
+}
+
+.recipe-details ul,
+.recipe-details ol {
+    padding-left: 22px;
+    color: #cccccc;
+}
+
+.recipe-details li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.recipe-time {
+    margin-top: 25px;
+    color: var(--red) !important;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   BOTÃO VOLTAR AO TOPO
+========================================= */
+
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 900;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    border: none;
+    color: var(--white);
+    font-size: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: var(--transition);
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    background: var(--red-dark);
+}
+
+/* =========================================
+   ANIMAÇÕES DE ENTRADA
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+    .header {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .navigation {
+        gap: 13px;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .section {
+        padding: 85px 5%;
+    }
+
+    .meal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 7%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        background: #101010;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        font-size: 14px;
+    }
+
+    .training-grid,
+    .store-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .exercise-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .training-card:last-child,
+    .store-card:last-child,
+    .testimonial-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE — TELEMÓVEIS
+========================================= */
+
+@media (max-width: 600px) {
+    .header {
+        min-height: 65px;
+        padding: 12px 5%;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .hero {
+        min-height: 580px;
+        padding: 80px 7%;
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+    }
+
+    .hero-content > p:not(.hero-subtitle) {
+        font-size: 15px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .section {
+        padding: 70px 5%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: 36px;
+    }
+
+    .training-grid,
+    .exercise-grid,
+    .meal-grid,
+    .store-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .training-card,
+    .store-card,
+    .testimonial-card {
+        grid-column: auto !important;
+    }
+
+    .training-card {
+        min-height: 330px;
+    }
+
+    .exercise-card img {
+        height: 230px;
+    }
+
+    .meal-card img {
+        height: 220px;
+    }
+
+    .wod-header {
+        padding: 23px 20px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wod-header h3 {
+        font-size: 27px;
+    }
+
+    .wod-body {
+        padding: 23px 20px;
+    }
+
+    .wod-footer {
+        padding: 0 20px 23px;
+    }
+
+    .wod-footer .btn {
+        width: 100%;
+    }
+
+    .wod-extra {
+        padding: 20px;
+    }
+
+    .progress-container {
+        padding: 20px;
+    }
+
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-stat strong {
+        font-size: 29px;
+    }
+
+    .history-item {
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .history-date {
+        min-width: 70px;
+        font-size: 11px;
+    }
+
+    .modal-content,
+    .recipe-modal-content {
+        padding: 35px 22px;
+    }
+
+    .footer {
+        padding: 35px 5%;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 53px;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+
+    .wod-stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* CORRIGIR VISIBILIDADE DOS CARTÕES DE NUTRIÇÃO */
+.nutrition-section .meal-ideas {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.nutrition-section .meal-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.nutrition-section .meal-card {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.nutrition-section .meal-card img {
+    display: block !important;
+}
+
+@media (max-width: 900px) {
+    .nutrition-section .meal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .nutrition-section .meal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* CENTRAR BOTÕES DOS CARTÕES DE NUTRIÇÃO */
+.nutrition-section .meal-button {
+    display: block;
+    margin: 20px auto 0;
+}
+/* BOTÃO MARCAR WOD COMO CONCLUÍDO */
+
+.complete-wod-button {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 20px auto;
+    padding: 16px 24px;
+
+    background: linear-gradient(135deg, #ff6a00, #ff8c00);
+    color: #ffffff;
+
+    border: 2px solid #ff8c00;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(255, 106, 0, 0.2);
+}
+
+.complete-wod-button:hover {
+    background: transparent;
+    color: #ff8c00;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255, 106, 0, 0.3);
+}
+
+.complete-wod-button:disabled {
+    background: #252525;
+    color: #999999;
+    border-color: #444444;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+#wodCompletionFeedback {
+    text-align: center;
+    color: #ff8c00;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   HISTÓRICO DE WODS - GRIT TRIBE
+========================================== */
+
+#wodHistoryList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+#wodHistoryList .history-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid rgba(255, 106, 0, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+#wodHistoryList .history-item:hover {
+    transform: translateY(-4px);
+    border-color: #ff6a00;
+    box-shadow: 0 8px 24px rgba(255, 106, 0, 0.12);
+}
+
+#wodHistoryList .history-date {
+    min-width: 65px;
+    padding: 10px 8px;
+    background: rgba(255, 106, 0, 0.12);
+    color: #ff8c00;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#wodHistoryList .history-info {
+    flex: 1;
+}
+
+#wodHistoryList .history-info h3 {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+}
+
+#wodHistoryList .history-info p {
+    color: #ff8c00;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+#wodHistoryList .empty-history {
+    color: #999;
+    font-size: 14px;
+    padding: 20px;
+    text-align: center;
+    background: #151515;
+    border-radius: 10px;
+    border: 1px solid #292929;
+}
+
+@media (max-width: 550px) {
+    #wodHistoryList {
+        grid-template-columns: 1fr;
+    }
+}
